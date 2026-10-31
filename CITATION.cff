@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or the out-of-fold predictions, please cite the article below."
+title: "TIDE-Net: code and out-of-fold predictions"
+authors:
+  - family-names: Sukkuea
+    given-names: Arsanchai
+  - family-names: Tharu
+    given-names: Nanda Kumar
+  - family-names: Akkajit
+    given-names: Pensiri
+license: MIT
+preferred-citation:
+  type: article
+  title: "TIDE-Net: Calibrated, Leakage-Free Early Warning of Microcystin Exceedance in Lake Erie with a Censoring- and Missingness-Aware Time-Decay Attention Network"
+  authors:
+    - family-names: Sukkuea
+      given-names: Arsanchai
+    - family-names: Tharu
+      given-names: Nanda Kumar
+    - family-names: Akkajit
+      given-names: Pensiri
+  journal: "Machine Learning and Knowledge Extraction"
+  year: 2026
+  notes: "Submitted"
