@@ -1,0 +1,23 @@
+(log1p-transformed: ['turbidity', 'ctd_par', 'pc', 'tp', 'tdp', 'srp', 'nh3', 'urea', 'poc', 'pon', 'doc', 'cdom', 'tss', 'vss', 'chl', 'pmc', 'dmc', 'nox', 'ctd_beam'])
+|--- pmc <= 0.60
+|   |--- temp <= 23.65
+|   |   |--- pc <= 2.16
+|   |   |   |--- value: [0.04]
+|   |   |--- pc >  2.16
+|   |   |   |--- value: [0.18]
+|   |--- temp >  23.65
+|   |   |--- doy_sin <= -0.22
+|   |   |   |--- value: [0.38]
+|   |   |--- doy_sin >  -0.22
+|   |   |   |--- value: [0.10]
+|--- pmc >  0.60
+|   |--- doy_cos <= -0.34
+|   |   |--- doy_sin <= -0.83
+|   |   |   |--- value: [0.54]
+|   |   |--- doy_sin >  -0.83
+|   |   |   |--- value: [0.70]
+|   |--- doy_cos >  -0.34
+|   |   |--- chl <= 3.77
+|   |   |   |--- value: [0.18]
+|   |   |--- chl >  3.77
+|   |   |   |--- value: [0.42]

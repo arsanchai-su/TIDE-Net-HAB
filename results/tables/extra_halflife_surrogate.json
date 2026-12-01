@@ -1,0 +1,27 @@
+{
+ "halflife_n": 50,
+ "halflife_mean": [
+  1.03,
+  2.09,
+  4.57,
+  13.5
+ ],
+ "halflife_median": [
+  0.99,
+  1.97,
+  3.64,
+  13.83
+ ],
+ "att_mean": [
+  0.313,
+  0.192,
+  0.134,
+  0.105,
+  0.09,
+  0.082,
+  0.084
+ ],
+ "FC1_N_rebuilt": 1639,
+ "surrogate_R2": 0.8,
+ "surrogate_rules_match": "|--- pmc <= 0.60\n|   |--- temp <= 23.65\n|   |   |--- pc <= 2"
+}

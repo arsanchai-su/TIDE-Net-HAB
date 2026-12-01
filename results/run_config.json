@@ -1,0 +1,99 @@
+{
+  "CFG": {
+    "QUICK_MODE": false,
+    "USE_SYNTHETIC": false,
+    "MOUNT_DRIVE": true,
+    "DRIVE_DIR": "/content/drive/MyDrive/HAB_TIDE_Net_v3",
+    "STATION_REGEX": "^WE\\d+$",
+    "KEEP_DEPTHS": [
+      "Surface",
+      "Bottom"
+    ],
+    "MIN_TRAIN_OBS": 20,
+    "Z_CLIP": 8.0,
+    "ACCESSIONS": {
+      "0187718": "2012\u20132018",
+      "0209116": "2019",
+      "0254720": "2020\u20132021"
+    },
+    "FALLBACK_URLS": [
+      "https://www.nodc.noaa.gov/archive/arc0135/0187718/2.2/data/0-data/lake_erie_habs_field_sampling_results_2012_2018_v2.csv"
+    ],
+    "LOCAL_DATA_PATH": "",
+    "COLUMN_OVERRIDES": {},
+    "REQUIRE_FULL_PERIOD": true,
+    "EXTERNAL_TEST_FROM": 2019,
+    "SEEDS": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "ABLATION_SEEDS": 3,
+    "TOKEN_DROPOUT": 0.1,
+    "TARGETS": [
+      "chl",
+      "pmc"
+    ],
+    "MC_THRESHOLD": 1.0,
+    "K_HISTORY": 6,
+    "MAX_FORECAST_GAP_DAYS": 21,
+    "MIN_SITE_SAMPLES": 60,
+    "MIN_TRAIN_YEARS": 2,
+    "N_FOLDS": 5,
+    "DROP_FEATURE_MISSING_FRAC": 0.97,
+    "D_MODEL": 64,
+    "N_HEADS": 4,
+    "N_LAYERS": 2,
+    "DROPOUT": 0.15,
+    "LR": 0.001,
+    "WEIGHT_DECAY": 0.0001,
+    "BATCH": 128,
+    "MAX_EPOCHS": 300,
+    "PATIENCE": 30,
+    "ADV_WEIGHT": 0.1,
+    "EXCEED_WEIGHT": 0.5
+  },
+  "DATA_SOURCE": "['results/data/ncei/0187718/lake_erie_habs_field_sampling_results_2012_2018_v2.csv', 'results/data/ncei/0209116/lake_erie_habs_field_sampling_results_2019.csv', 'results/data/ncei/0254720/noaa-glerl-erie-habs-field-sampling-data-dictionary-2020-2021.csv', 'results/data/ncei/0254720/noaa-glerl-erie-habs-field-sampling-results-2020-2021.csv']",
+  "LOWCOST": [
+    "temp",
+    "ctd_cond",
+    "turbidity",
+    "ctd_do",
+    "ctd_par",
+    "ctd_beam",
+    "ctd_trans",
+    "secchi",
+    "station_depth",
+    "sample_depth_m",
+    "wind",
+    "wave",
+    "is_bottom",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "LABPROXY": [
+    "pc",
+    "poc",
+    "pon",
+    "tss",
+    "vss",
+    "doc",
+    "cdom",
+    "tp",
+    "tdp",
+    "srp",
+    "nh3",
+    "nox",
+    "urea",
+    "dmc"
+  ],
+  "n_rows": 1781,
+  "years": [
+    2012,
+    2021
+  ],
+  "torch": "2.11.0+cu130",
+  "xgboost": "3.4.1"
+}

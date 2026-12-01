@@ -15,14 +15,35 @@ scripts/extra_analysis.py        paired Brier table (manuscript Table 4), primar
                                  half-lives and surrogate-tree fidelity, from the saved predictions
 scripts/r2_paired.py             paired bootstrap of Chl-a R² differences (Section 4.2)
 scripts/station_map.py           station map (Figure 2)
-scripts/appendix_figs.py         data coverage (Figure 3) and appendix Figures A1-A2
+scripts/appendix_figs.py         data coverage (Figure 3), CRPS (Figure A1) and permutation importance (Figure A2)
 results/run_config.json          configuration and package versions of the reported run
 results/tide_info.jsonl          per-fold training log of TIDE-Net (epochs, validation NLL, learned decay rates, attention)
 results/tables/                  all tables of the manuscript as CSV
 results/figures/                 all result figures
 results/data/clean.csv           harmonised 2012-2021 dataset (1781 samples) used by every model
 results/preds/preds.zip          out-of-fold predictions of every model, task, protocol and seed (363 CSV files)
+results/preds_tuned/preds_tuned.zip  out-of-fold predictions of the tuned baselines (ridge, RF, XGBoost, MLP; P2-P5; 128 CSV files)
+results/tuned_configs.jsonl      hyperparameter configuration selected for every tuned baseline, fold and target
+notebooks/TIDE_Net_revision_R1.ipynb  analyses added in revision: sampling irregularity, forecast skill by horizon (Table 8),
+                                 ten-seed ablation with paired bootstrap CIs (Table 9), tuned baselines (Table 6, Table A1)
+revision/scripts/                stand-alone versions of the revision analyses (tuned_baselines.py, tuned_tests.py,
+                                 horizon.py, ablation_ci.py; tide_lib.py holds the shared model and data code)
+revision/tables/                 result tables of the revision analyses as CSV
 ```
+
+## Figure files and manuscript numbering
+
+| Manuscript | File in `results/figures/` |
+|---|---|
+| Figure 2 (stations) | `fig_stations.png` |
+| Figure 3 (data coverage) | `figA1_data.png` |
+| Figure 5 (Brier score) | `fig5_brier_pmc.png` (redrawn in the manuscript) |
+| Figure 6 (interpretability) | `fig3_interpret.png` |
+| Figure 8 (R² by protocol) | `fig2_protocols.png` (redrawn in the manuscript) |
+| Figure A1 (CRPS) | `figA3_crps.png` |
+| Figure A2 (permutation importance) | `figA2_importance.png` |
+
+`fig1_eda.png`, `fig4_importance.png` and `fig6_crps.png` are the notebook's raw versions of Figures 3, A2 and A1.
 
 ## Data
 
@@ -31,6 +52,10 @@ The monitoring data are the NOAA GLERL / CIGLR western Lake Erie harmful-algal-b
 > Boegehold, A.G.; Burtner, A.M.; Camilleri, A.C.; et al. Routine monitoring of western Lake Erie to track water quality changes associated with cyanobacterial harmful algal blooms. *Earth Syst. Sci. Data* **2023**, *15*, 3853–3868. https://doi.org/10.5194/essd-15-3853-2023
 
 The shoreline in the station map is from Natural Earth (public domain).
+
+## Software
+
+Python 3 on the Google Colab GPU runtime (one NVIDIA T4) with PyTorch 2.11.0 and XGBoost 3.4.1; the full configuration is in `results/run_config.json`.
 
 ## Reproducing the results
 
