@@ -13,7 +13,7 @@ notebooks/TIDE_Net_HAB.ipynb     full pipeline (Google Colab, one GPU): data dow
                                  metrics, paired and station-season block bootstrap tests, ablation, interpretability, figures
 scripts/extra_analysis.py        paired Brier table (manuscript Table 4), primary endpoints with block bootstrap (Table 5),
                                  half-lives and surrogate-tree fidelity, from the saved predictions
-scripts/r2_paired.py             paired bootstrap of Chl-a R² differences (Section 4.2)
+scripts/r2_paired.py             paired bootstrap of Chl-a R² differences (Section 4.3)
 scripts/station_map.py           station map (Figure 2)
 scripts/appendix_figs.py         data coverage (Figure 3), CRPS (Figure A1) and permutation importance (Figure A2)
 results/run_config.json          configuration and package versions of the reported run
@@ -64,14 +64,14 @@ Python 3 on the Google Colab GPU runtime (one NVIDIA T4) with PyTorch 2.11.0 and
 
 ```bash
 pip install numpy pandas scipy scikit-learn matplotlib
-cd results/preds && unzip preds.zip && cd ../..
+cd results && unzip preds/preds.zip && unzip preds_tuned/preds_tuned.zip && cd ..   # CSVs go to results/preds/ and results/preds_tuned/
 python scripts/extra_analysis.py results results/tables
 python scripts/r2_paired.py results
 python scripts/station_map.py results results/figures
 python scripts/appendix_figs.py results results/figures
 ```
 
-Reported run: PyTorch 2.11, XGBoost 3.4.1, Python 3 (see `results/run_config.json`).
+Reported run: PyTorch 2.11.0, XGBoost 3.4.1, Python 3 (see `results/run_config.json`).
 
 ### Prediction files
 

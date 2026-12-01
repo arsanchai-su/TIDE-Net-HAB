@@ -2,5 +2,5 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
-results/preds/preds/
-results/preds_tuned/preds_tuned/
+results/preds/*.csv
+results/preds_tuned/*.csv
